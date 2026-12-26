@@ -2,7 +2,7 @@
 
 In this folder "the paper" means the complete proof, `../proof/triangles-proof.pdf`. Numbers of lemmas and propositions are those of that text.
 
-This folder belongs to the paper of the same name by Hanyu Yang. It holds everything that the computer part of the proof needs. The definitions, the lemmas and the proofs are in the paper; the programs call its Lemmas 1, 2, 3, 8 and 9 L1, L2, L3, L8 and L9.
+This folder belongs to the paper of the same name by Hanyu Yang. It holds everything that the computer part of the proof needs. The definitions, the lemmas and the proofs are in the paper; the programs call its Lemmas 1, 2, 3, 8 and 9 L1, L2, L3, L8 and L9. In this folder a *kind* is a congruence class of triples, a *flat* triple is a degenerate one, a *proper* triple is a nondegenerate one, and a *part* is a subset.
 
 The programs, the proof and this text were produced by large language models (Claude, by Anthropic), directed by the author. At the time of writing no person has checked them.
 
