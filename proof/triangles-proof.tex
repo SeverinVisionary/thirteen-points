@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\nint}[1]{\left[#1\right]}
+\title{How Few Different Triangles: The Complete Proof}
+\author{Hanyu Yang}
+\date{}
+\begin{document}
+\maketitle
+
+This is the complete proof for the paper ``How Few Different Triangles Can Thirteen Points Make?''. The paper has the history, the credits and an outline. This document can be read without it.
+
+Let $P$ be a finite set of points in the plane. A \emph{triple} is a set of three different points of~$P$. Two triples are of the same \emph{kind} if they are congruent; mirror images count as congruent. A triple is \emph{flat} if its points lie on one line, and \emph{proper} otherwise. There are two ways to count, and both occur in the literature. Either only proper triples count, so that a triangle is a real triangle, or flat triples count as well. We say that $P$ has $t$ \emph{kinds of triangle} if its proper triples fall into $t$ kinds, and we add \emph{with flat triples counted} when we mean the other way. In the first way a set on one line has no triangles at all, and we leave such sets out.
+
+The number nearest to $x$ is written $[x]$. The regular $n$-gon has $\nint{n^2/12}$ kinds of triangle~\cite{ELMP}.
+
+\paragraph{Results.} Table~\ref{tab:main} defines a number $M(t)$ for $t=1,\dots,13$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccccccccc}
+\toprule
+kinds of triangle, at most $t$ & 1&2&3&4&5&6&7&8&9&10&11&12&13\\
+\midrule
+points, at most $M(t)$ & 4&5&6&7&8&8&9&10&10&11&11&12&12\\
+\bottomrule
+\end{tabular}
+\caption{The largest number of points with at most $t$ kinds of triangle. The numbers are the same whether or not flat triples count.}\label{tab:main}
+\end{table}
+
+\begin{theorem}\label{thm:most}
+Let $1\le t\le13$, and let $P$ be a finite set of points in the plane, not all on one line, with at most $t$ kinds of triangle. Then $P$ has at most $M(t)$ points. If $P$ has exactly $M(t)$ points and $t\ge5$, then $P$ is the set of corners of a regular polygon.
+
+Both statements remain true with flat triples counted, and then also for sets on one line.
+\end{theorem}
+
+For $t\le4$ the sets with $M(t)$ points are these: the rectangles for $t=1$, the regular pentagon and the square with its centre for $t=2$, the regular hexagon for $t=3$, the regular heptagon and the regular hexagon with its centre for $t=4$. With flat triples counted, the two sets with a centre drop out, because they then have 3 and 5 kinds.
+
+\begin{theorem}\label{thm:conj}
+Let $3\le n\le13$. Every set of $n$ points in the plane, not all on one line, has at least $\nint{n^2/12}$ kinds of triangle, which is the number for the regular $n$-gon. For $n=6$ and for $8\le n\le12$ only the regular $n$-gon has so few. With flat triples counted the same is true, also for sets on one line, and then only the regular $n$-gon has so few for $n=5$ and $n=7$ as well.
+\end{theorem}
+
+So the conjecture holds for up to thirteen points. For thirteen points we do not know whether the regular polygon is the only set with 14 kinds.
+
+The question in~\cite{ELMP} is about sets with \emph{exactly} $t$ kinds. Let $F(t)$ be the greatest number of points of a set, not all on one line, with exactly $t$ kinds of triangle. Let $F'(t)$ be the greatest number of points of any set with exactly $t$ kinds when flat triples count too.
+
+\begin{theorem}\label{thm:exact}
+The values of $F$ and $F'$ are those in Table~\ref{tab:exact}; $F(13)$ is $10$ or $11$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccccccccc}
+\toprule
+$t$ & 1&2&3&4&5&6&7&8&9&10&11&12&13\\
+\midrule
+$F(t)$, only proper triples count & 4&5&6&7&8&\textbf7&9&10&\textbf8&11&\textbf{10}&12&\textbf{10 or 11}\\
+$F'(t)$, flat triples count too & 4&5&6&7&8&\textbf6&9&10&\textbf9&11&\textbf{10}&12&\textbf{11}\\
+\bottomrule
+\end{tabular}
+\caption{The greatest number of points with exactly $t$ kinds of triangle. Numbers in bold type are smaller than $M(t)$.}\label{tab:exact}
+\end{table}
+
+Figure~\ref{fig:sets} shows some of the sets behind these tables.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\draw[gray!60] (-0.9,-0.5) rectangle (0.9,0.5);\foreach \x in {-0.9,0.9}\foreach \y in {-0.5,0.5}\fill (\x,\y) circle (1.7pt);
+\node[align=center,font=\small] at (0,-1.85) {rectangle\\1 kind\\\ };
+\end{scope}
+\begin{scope}[shift={(3.1,0)}]
+\draw[gray!60] (-0.7,-0.7) rectangle (0.7,0.7);\foreach \x in {-0.7,0.7}\foreach \y in {-0.7,0.7}\fill (\x,\y) circle (1.7pt);\fill (0,0) circle (1.7pt);
+\node[align=center,font=\small] at (0,-1.85) {square with centre\\2 kinds,\\3 with flat ones};
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+\draw[gray!60] (0:1) \foreach \i in {1,...,5}{ -- (60*\i:1)} -- cycle;\foreach \i in {0,...,5}\fill (60*\i:1) circle (1.7pt);\fill (0,0) circle (1.7pt);
+\node[align=center,font=\small] at (0,-1.85) {hexagon with centre\\4 kinds,\\5 with flat ones};
+\end{scope}
+\begin{scope}[shift={(10.6,-0.85)},scale=0.62]
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{\ifnum\numexpr\i+\j\relax<4 \fill (\i+0.5*\j,0.8660254*\j) circle (2.75pt);\fi}}
+\node[align=center,font=\small] at (1.5,-1.61) {ten lattice points\\13 kinds,\\15 with flat ones};
+\end{scope}
+\end{tikzpicture}
+\caption{Sets with few kinds of triangle.}\label{fig:sets}
+\end{figure}
+
+
+
+\section{Patterns}\label{sec:pat}
+
+Let $P$ be a set of $n$ points $p_1,\dots,p_n$. Give each pair of points a colour, so that two pairs have the same colour exactly when their distances are equal. The colours of the three pairs in a triple determine the triple up to congruence. In particular they determine whether it is flat. So we may speak of flat and proper \emph{colour triples}, where the order of the three colours does not matter. The \emph{pattern} of $P$ is the colouring together with the set of its flat colour triples. Two patterns are regarded as equal if they differ only in the names of points and colours. The number of kinds of triangle is the number of proper colour triples that occur, or, with flat triples counted, the number of all colour triples that occur.
+
+More generally, a pattern on $n$ points is any colouring of the pairs of $n$ points together with a choice of flat colour triples among those that occur. Most patterns belong to no set of points. A \emph{part} of a pattern is its restriction to some of the points. In a pattern of points in the plane three equal colours form an equilateral triangle, so such a colour triple is never flat. The next lemmas give more conditions.
+
+\begin{lemma}\label{l:two}
+Let $A,B$ be two points of $P$, and let $b,c$ be colours. At most two points $y$ of $P$ other than $A$ and $B$ have colour $b$ to $A$ and colour $c$ to~$B$. If the triple $A,B,y$ is flat, there is only one.
+\end{lemma}
+\begin{proof}
+Such points lie on two circles around $A$ and $B$. The circles have at most two points in common, and these are mirror images in the line $AB$. If one of them lies on that line, it is its own mirror image.
+\end{proof}
+
+\begin{lemma}\label{l:flat}
+Among the four triples of four points either none, one or all are flat.
+\end{lemma}
+\begin{proof}
+Two of these triples share two points. If both are flat, all four points lie on the line through the shared points.
+\end{proof}
+
+\begin{lemma}\label{l:four}
+Four points of the plane never have six equal distances.
+\end{lemma}
+\begin{proof}
+If $A,B,C$ form an equilateral triangle with side $s$, then a fourth point at distance $s$ from $A$ and $B$ is the mirror image of $C$ in the line $AB$, and its distance from $C$ is $\sqrt3\,s$.
+\end{proof}
+
+\begin{lemma}\label{l:grow}
+A set of $n\ge4$ points, not all on one line, contains $n-1$ points that are not all on one line.
+\end{lemma}
+\begin{proof}
+Keep three points that are not on a line and remove one of the others.
+\end{proof}
+
+By Lemma~\ref{l:grow} every set of points, not all on one line, can be built from a proper triangle by adding points one at a time, so that no set on the way lies on a line. The sets on the way have at most as many kinds of triangle as the final set.
+
+\begin{lemma}\label{l:rot}
+Suppose that the points of $P$, not all on one line, can be permuted in a single cycle of length $n\ge3$ so that all colours are kept. Then $P$ is the set of corners of a regular $n$-gon.
+\end{lemma}
+\begin{proof}
+The permutation keeps all distances, so it extends to a congruence $g$ of the plane. Since the points do not lie on a line, $g$ is determined by the permutation, and it has order~$n$. It fixes the centre of gravity of~$P$. A congruence of order at least 3 with a fixed point is a rotation. So $P$ is an orbit of a rotation of order~$n$. This is the argument that Romman uses for seven points~\cite{Rom}.
+\end{proof}
+
+\begin{lemma}\label{l:line}
+With flat triples counted, $n\ge3$ points on a line have at least $\fl{(n-1)^2/4}$ kinds of triangle.
+\end{lemma}
+\begin{proof}
+Let $p_1<\dots<p_n$ be the points. For $m=3,\dots,n$ consider the triples $p_1,p_j,p_m$ with $1<j<m$. Their longest distance $p_m-p_1$ is different for different $m$. For a fixed $m$ at most two values of $j$ give the same kind, since the two short distances are determined up to their order. So there are at least $\lceil(m-2)/2\rceil$ kinds for each $m$. The sum of these numbers is $\fl{(n-1)^2/4}$.
+\end{proof}
+
+\section{Excluding patterns by algebra}\label{sec:alg}
+
+Scale the plane so that the first colour stands for the squared distance~1, and let $x_1,x_2,\dots$ be the unknown squared distances of the other colours. For three points with squared distances $a,b,c$ the area $\Delta$ of the triangle satisfies
+\[
+16\Delta^2=A(a,b,c)=2(ab+bc+ca)-a^2-b^2-c^2 .
+\]
+For a point $o$ and two points $p,q$ put $g(p,q)=|op|^2+|oq|^2-|pq|^2$.
+
+\begin{lemma}\label{l:eq}
+For points of the plane the following numbers are zero.
+\begin{enumerate}[label=\textup{(\Alph*)},nosep]
+\item[\textup{(F)}] $A(a,b,c)$ for the squared distances of a flat triple.
+\item[\textup{(G)}] The determinant of the numbers $g(p,q)$ with $p,q$ in $\{p_1,p_2,p_3\}$, for four points $o,p_1,p_2,p_3$.
+\item[\textup{(M)}] The determinant of the numbers $g(p,q)$ with $p$ in $\{p_1,p_2,p_3\}$ and $q$ in $\{p_1,p_2,p_4\}$, for five points $o,p_1,p_2,p_3,p_4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(F) is the formula for the area. For the others, $g(p,q)$ is twice the inner product of the vectors $p-o$ and $q-o$. So each of the two matrices is twice the product of a $3\times2$ matrix and a $2\times3$ matrix, and its determinant is zero.
+\end{proof}
+
+In terms of the unknowns these are polynomial equations. On the other hand, some expressions are never zero for a set with the given pattern: the $x_i$ are positive, the numbers $1,x_1,x_2,\dots$ are different, $A(a,b,c)>0$ for every proper colour triple, and $4a-b>0$ for a proper colour triple $a,a,b$, because $A(a,a,b)=b(4a-b)$. A polynomial in the $x_i$ whose coefficients all have the same sign is not zero either.
+
+A \emph{certificate} shows that a pattern belongs to no set of points. It is a list of steps. Each step uses \emph{facts}, that is, polynomials in the $x_i$ that must be zero; at the start these are equations from Lemma~\ref{l:eq}. There are two kinds of step.
+\begin{enumerate}[nosep]
+\item \emph{A combination.} The certificate gives polynomials $q_1,q_2,\dots$ and facts $f_1,f_2,\dots$ such that $q_1f_1+q_2f_2+\cdots$ is a product of a constant that is not zero, of expressions that cannot be zero, and of further factors. One of the further factors must be zero. If there is none, this is a contradiction. If there is one, it is a new fact. If there are several, each is a case of its own.
+\item \emph{A root count.} The certificate shows, again by combinations, that some expression $r$ that cannot be zero satisfies an equation $f(r)=0$ with whole numbers as coefficients. The polynomial $f$ is given as a product. A factor without a real root other than zero, or without a positive root when $r$ is known to be positive, is dropped; this is decided with Sturm's theorem. Each of the other factors is a case.
+\end{enumerate}
+All coefficients are whole numbers or fractions, and nothing is rounded. A program that reads certificates needs no search: it multiplies polynomials, compares them and counts real roots.
+
+\paragraph{Example.} Let $|01|=|02|=|12|=|13|=1$ and $|03|^2=|23|^2=x$, and let the triple $0,2,3$ be flat. So $3$ would be the midpoint of a side of an equilateral triangle with side~1 and have distance~1 from the opposite corner. The equations (F) for $0,2,3$ and (G) for the four points say that $f_1=4x-1$ and $f_2=-2x^2+8x-2$ are zero. The certificate is the identity
+\[
+(15-4x)f_1-8f_2=1 .
+\]
+
+There are 6,592 certificates for patterns with four or five points (13 with four, 6,579 with five) and three for patterns with twelve points. They were found with python-flint and with Gr\"obner bases in Singular, but this does not matter for the proof.
+
+\section{Looking ahead}\label{sec:ahead}
+
+Suppose we look for sets of at least $m$ points with at most $t$ kinds of triangle. A pattern on a few points that has already used most of the $t$ kinds has little room for the missing points. This section makes that precise.
+
+\begin{lemma}\label{l:inner}
+If $k$ points of $P$ lie on a line and $P$ has a point off that line, then $P$ has at least $\fl{k^2/4}$ kinds of proper triples.
+\end{lemma}
+\begin{proof}
+Let $z$ be the point off the line and $h>0$ its distance from it. Describe the $k$ points by their positions $x$ on the line, measured from the foot of the perpendicular through~$z$. For two of them, $x\ne y$, the triangle $zxy$ has area $h|x-y|/2$. So if $zxy$ and $zx'y'$ are congruent, then $|x-y|=|x'-y'|$. Both triangles have a side of this length. The other two sides must then agree too, that is, $\{h^2+x^2,h^2+y^2\}=\{h^2+x'^2,h^2+y'^2\}$. So $x^2+y^2=x'^2+y'^2$, and with $(x-y)^2=(x'-y')^2$ it follows that $(x+y)^2=(x'+y')^2$. Difference and sum determine a pair, so $\{x',y'\}$ is $\{x,y\}$ or $\{-x,-y\}$.
+
+So a kind contains at most two of the $\binom k2$ pairs. A pair of the form $\{x,-x\}$ is alone in its kind. Let $s$ be the number of the $k$ points whose mirror image $-x$ is also among them; a point with $x=0$ is its own mirror image and counts. The pairs that are not alone consist of such points, and $\fl{s/2}$ pairs of such points have the form $\{x,-x\}$. So at most $\binom s2-\fl{s/2}$ pairs are not alone, and this is at most $\binom k2-\fl{k/2}$. The number of kinds is therefore at least
+\[
+\binom k2-\frac12\left(\binom k2-\fl{k/2}\right)=\fl{k^2/4}.\qedhere
+\]
+\end{proof}
+
+Let $K$ be the largest number with $\fl{K^2/4}\le t$. By Lemma~\ref{l:inner}, a set with at most $t$ kinds of triangle and not on a line has at most $K$ points on any line. For $t=9,10,11$ this gives $K=6$, for $t=12$ and $13$ it gives $K=7$.
+
+\begin{lemma}\label{l:room}
+Let $S$ be a set of at least $m$ points, not all on one line, with at most $t$ kinds of triangle, and let $Q$ be the pattern of a part of $S$. Let $u$ be the number of kinds of triangle in~$Q$. For a colour $a$ of $Q$ let
+\[
+r(a)=2\cdot\#\{(b,c):\ a,b,c\text{ is a proper colour triple of }Q\}+\ell(a),
+\]
+where the pairs $(b,c)$ are ordered. Here $\ell(a)=K-2$ if only proper triples count. With flat triples counted, $\ell(a)$ is the smaller of $K-2$ and the number of ordered pairs $(b,c)$ for which $a,b,c$ is a flat colour triple of~$Q$. Then
+\[
+\sum_a\left\lceil\frac{\max(0,\,m-2-r(a))}4\right\rceil\le3(t-u),
+\]
+where the sum runs over the colours of $Q$.
+\end{lemma}
+\begin{proof}
+Fix a colour $a$ and two points $A,B$ in the part whose pair has this colour. At least $m-2$ other points $y$ of $S$ form a triple with $A$ and $B$. Sort them.
+\begin{itemize}[nosep]
+\item The triple is proper and its colour triple $a,b,c$ occurs in $Q$. By Lemma~\ref{l:two} there are at most two such $y$ for each ordered pair $(b,c)$.
+\item The triple is flat, and either only proper triples count or its colour triple occurs in $Q$. There are at most $K-2$ such $y$, since at most $K$ points of $S$ lie on the line $AB$. If flat triples count, then by Lemma~\ref{l:two} there is also at most one such $y$ for each ordered pair $(b,c)$ for which $a,b,c$ is a flat colour triple of~$Q$. So there are at most $\ell(a)$ such~$y$.
+\item The kind of the triple counts and does not occur in $Q$. By Lemma~\ref{l:two} at most four points $y$ belong to the same new kind: two for $(b,c)$ and two for $(c,b)$, and fewer if the kind is flat.
+\end{itemize}
+Every $y$ belongs to one of the three items. The first two together give at most $r(a)$ points. So if $r(a)<m-2$, then at least $(m-2-r(a))/4$ new kinds contain the colour~$a$. Add this up over the colours of $Q$. A new kind has at most three colours, so it is counted at most three times, and there are at most $t-u$ new kinds.
+\end{proof}
+
+\section{The lists}\label{sec:lists}
+
+Fix the way of counting, a number $t$ of kinds and a target $m$. We define lists $L_3,L_4,\dots$ of patterns, where $L_n$ contains patterns on $n$ points. The list $L_3$ contains the three patterns of a proper triangle: with three, two or no equal sides. The list $L_n$ is made from $L_{n-1}$ as follows. Add a point to each pattern in $L_{n-1}$ in all possible ways: the colour of each new pair is one of the colours used so far or a new one, and each new colour triple is flat or proper. Drop a pattern if and only if
+\begin{enumerate}[nosep]
+\item it has more than $t$ kinds of triangle, or
+\item it contradicts Lemma~\ref{l:two}, \ref{l:flat} or~\ref{l:four}, or three equal colours form a flat triple in it, or
+\item it has more than $K$ points on a line, or it violates the inequality of Lemma~\ref{l:room}, or
+\item it has a part that is one of the 6,592 patterns with a certificate, or
+\item $n\ge7$, and it has a part of six points, not all on a line, whose pattern is not in the finished list $L_6$.
+\end{enumerate}
+From patterns that differ only in the names of points and colours, one is kept. For a pattern these conditions are read as follows. It contradicts Lemma~\ref{l:two} if for some pair $A,B$ three points have the same colours to $A$ and to $B$, or two such points if their triples with $A,B$ are flat. It contradicts Lemma~\ref{l:flat} if exactly two or three of the triples of some four points are flat, and Lemma~\ref{l:four} if some four points have six equal colours. Points of a pattern are on a line if all their triples are flat.
+
+\begin{proposition}\label{p:complete}
+Let $S$ be a set of at least $m$ points, not all on one line, with at most $t$ kinds of triangle. Then for $n\ge3$ the pattern of every part of $S$ with $n$ points, not all on one line, is in $L_n$. In particular, if $L_n$ is empty for some $n\ge m$, then $S$ has fewer than $n$ points.
+\end{proposition}
+\begin{proof}
+By induction on $n$. For $n=3$ this is clear. A part $R$ of $S$ with $n\ge4$ points, not all on one line, contains $n-1$ points that are not on a line, by Lemma~\ref{l:grow}. Their pattern is in $L_{n-1}$, and so the pattern of $R$ is among those formed from it. None of the five reasons applies to it. A part of $S$ has at most as many kinds as $S$, the lemmas hold for parts of $S$, and a pattern with a certificate belongs to no set of points. A part of $R$ with six points, not all on a line, is a part of $S$, so for $n\ge7$ its pattern is in $L_6$ by induction. The last statement follows, because a set $S$ with $n$ or more points has a part with exactly $n$ points, not all on one line.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrrrrrrrrr}
+\toprule
+&& \multicolumn{10}{c}{number of points}\\
+\cmidrule{3-12}
+$t$ & $m$ & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13\\
+\midrule
+1 & 4 & 2 & 0\\
+2 & 5 & 12 & 2 & 0\\
+3 & 6 & 35 & 9 & 1 & 0\\
+4 & 7 & 50 & 41 & 10 & 2 & 0\\
+5 & 8 & 50 & 211 & 39 & 4 & 2 & 0\\
+6 & 8 & 50 & 812 & 168 & 6 & 2 & 0\\
+7 & 9 & 50 & 1,883 & 597 & 43 & 13 & 1 & 0\\
+8 & 10 & 50 & 5,108 & 1,543 & 153 & 65 & 5 & 1 & 0\\
+9 & 10 & 50 & 7,280 & 13,950 & 691 & 106 & 5 & 1 & 0\\
+11 & 11 & 50 & 7,518 & 150,295 & 8,435 & 1,416 & 36 & 4 & 1 & 0\\
+13 & 12 & 50 & 7,518 & 1,959,135 & 196,918 & 19,050 & 274 & 49 & 7 & 4 & 0\\
+\midrule
+9 & 9 & 50 & 7,280 & 13,950 & 691 & 106 & 5 & 1 & 0\\
+6$^*$ & 7 & 50 & 177 & 38 & 4 & 2 & 0\\
+\bottomrule
+\end{tabular}
+\caption{The number of patterns in the lists $L_4,L_5,\dots$ when only proper triples count; in the row with a star flat triples count too. A pattern in a list has not been excluded; this does not mean that a set with this pattern exists.}\label{tab:lists}
+\end{table}
+
+Table~\ref{tab:lists} shows the numbers of patterns for the runs that we need. In the upper part the target is $m=M(t)$, and the list for $M(t)+1$ points is empty. The last two runs are for Theorem~\ref{thm:exact}.
+
+\section{Proofs of the theorems}\label{sec:proofs}
+
+We need one more lemma, for a pattern of eight points that passes all tests above.
+
+\begin{lemma}\label{l:squares}
+There are no eight different points $a_1,a_2,a_3,a_4,b_1,b_2,b_3,b_4$ in the plane such that $a_1a_2a_3a_4$ and $b_1b_2b_3b_4$ are squares of the same size, $a_1$ and $a_3$ each have equal distances to $b_1$ and $b_3$, and $a_2$ and $a_4$ each have equal distances to $b_2$ and~$b_4$.
+\end{lemma}
+\begin{proof}
+The points $a_1$ and $a_3$ lie on the perpendicular bisector of $b_1b_3$, which is the line through $b_2$ and $b_4$. In the same way $a_2$ and $a_4$ lie on the line through $b_1$ and $b_3$. So the diagonals of the first square lie on the diagonals of the second. The two squares have the same centre and the same size, so they have the same corners, and the eight points are not different.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:most}]
+First let only proper triples count. For $t=1,\dots,9$, $11$ and $13$ the list for $M(t)+1$ points is empty, so by Proposition~\ref{p:complete} a set with at most $t$ kinds has at most $M(t)$ points. Since $M(10)=M(11)$ and $M(12)=M(13)$, this gives the first statement for all~$t$.
+
+Now let $P$ have exactly $M(t)$ points. Its pattern is in the last list that is not empty. For $t=7$, 8, 9 and 11 that list has one pattern. A cycle through all points keeps its colours, so $P$ is a regular polygon by Lemma~\ref{l:rot}. For $t=5$ and $t=6$ there are two patterns. One is that of the regular octagon, again by Lemma~\ref{l:rot}. In the other one the points form two squares as in Lemma~\ref{l:squares}, so it belongs to no set of points. For $t=13$ there are four patterns, that of the regular 12-gon and three others, and each of these three has a certificate. A set of 11 points with at most 10 kinds has at most 11 kinds, so by the case $t=11$ it is the regular 11-gon. In the same way the case $t=13$ settles $t=12$. The two polygons do have 10 and 12 kinds.
+
+It remains to count flat triples too. The number of kinds can only grow, and it does not change for regular polygons, which have no flat triples. So both statements remain true for sets not on a line. For $n$ points on a line Lemma~\ref{l:line} gives $\fl{(n-1)^2/4}\le t$. For $t=1,\dots,13$ this allows at most 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8 and 8 points, always fewer than $M(t)$.
+\end{proof}
+
+The statement about $t\le4$ after Theorem~\ref{thm:most} is proved in the same way. The cases $t=1$ and $t=2$ are contained in~\cite{ELMP}, and the lists agree with them. For $t=3$ one pattern is left, that of the regular hexagon. For $t=4$ there are two. One is that of the regular heptagon. In the other one six points have the pattern of the regular hexagon, and the seventh has the same distance from all of them, so it is the centre.
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj}]
+For $n=3$ and $n=4$ the claim is that there is at least one kind of triangle, which is clear. For $n=5,\dots,13$ the number $\nint{n^2/12}-1$ is
+\[
+t=1,\,2,\,3,\,4,\,6,\,7,\,9,\,11,\,13,\qquad\text{and}\qquad M(t)=n-1
+\]
+in each case. So $n$ points have more than $t$ kinds. For $n=6$ and $8\le n\le12$ a set of $n$ points with $\nint{n^2/12}=3,5,7,8,10,12$ kinds has $M(3)$, $M(5)$, $M(7)$, $M(8)$, $M(10)$ or $M(12)$ points. By Theorem~\ref{thm:most} and the remarks after it, it is a regular polygon. With flat triples counted, the same holds for $n=5$ and $n=7$, because the sets with a centre drop out. For sets on one line use Lemma~\ref{l:line}: the number $\fl{(n-1)^2/4}$ is equal to $\nint{n^2/12}$ for $n=3$ and larger for $n=4,\dots,13$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+For $t=1,2,3,4,5,7,8,10,12$ a regular polygon with $M(t)$ points has exactly $t$ kinds, in both ways of counting. That leaves $t=6,9,11,13$.
+
+\emph{Upper bounds.} By Theorem~\ref{thm:most} the only sets with $M(t)$ points and at most $t$ kinds are the regular polygons with 8, 10, 11 and 12 points, and these have 5, 8, 10 and 12 kinds. So the number of points is at most $M(t)-1=7,9,10,11$. Two further runs improve this. With flat triples counted, $t=6$ and target $m=7$, four patterns with 7 points are left, and they have 4, 5, 5 and 5 kinds. By Lemma~\ref{l:line} seven points on a line have at least nine. So $F'(6)\le6$. With only proper triples counted, $t=9$ and target $m=9$, all patterns with 9 points that are left have 7 or 8 kinds, so $F(9)\le8$.
+
+\emph{Examples.} Take coordinates $(i,j)$ in the square lattice or in the triangular lattice, where $(i,j)$ stands for $iu+jv$ with unit vectors $u,v$ at an angle of~$60^\circ$. Counting gives the following numbers of kinds without and with flat triples.
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+set & points & without & with\\
+\midrule
+square lattice: $(0,0),(0,1),(0,2),(1,0),(1,1),(1,2),(2,1)$ & 7 & 6 & 7\\
+square lattice: $(0,0),(0,1),(1,0),(1,1),(1,2),(2,1)$ & 6 & 5 & 6\\
+triangular lattice: all $(i,j)$ with $0\le i,j\le2$ except $(2,2)$ & 8 & 9 & 10\\
+regular octagon with its centre & 9 & 8 & 9\\
+regular 9-gon with its centre & 10 & 11 & 11\\
+regular 10-gon with its centre & 11 & 12 & 13\\
+triangular lattice: all $(i,j)$ with $i,j\ge0$ and $i+j\le3$ & 10 & 13 & 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+They show $F(6)\ge7$, $F'(6)\ge6$, $F(9)\ge8$, $F'(9)\ge9$, $F(11),F'(11)\ge10$, $F'(13)\ge11$ and $F(13)\ge10$.
+\end{proof}
+
+\section{The computer part}\label{sec:programs}
+
+The programs, the certificates and the logs are at \url{https://github.com/SeverinVisionary/thirteen-points}. One command repeats the whole computation. Three short programs carry the proof.
+\begin{itemize}[nosep]
+\item The \emph{certificate reader}, in Python with nothing but its standard library, takes the 6,595 certificates and accepts or rejects each. The equations of Lemma~\ref{l:eq} are formed anew from the pattern, not taken from the certificate.
+\item The \emph{list program}, in C++, reads the patterns with an accepted certificate and makes the lists of Section~\ref{sec:lists}. The run for $t=13$ takes about an hour on a computer with four cores, and all others together take about a quarter of an hour.
+\item A last program names the patterns that are left. It looks for a cycle as in Lemma~\ref{l:rot} and compares the other patterns with the sets named in Section~\ref{sec:proofs} and with the three patterns that have certificates of their own.
+\end{itemize}
+
+\paragraph{Second programs.} A second certificate reader uses other formulas for the equations, a library for polynomials and another method to isolate real roots; it accepts the same 6,595 certificates. A second list program was written for the search. It uses the same idea to choose one pattern from each class, but its code and its bookkeeping are different. For $t=11$ and $t=13$ it gives the same lists for every number of points. Both list programs rely on the same lemmas and the same certificates. The runs were also made with flat triples counted, and they lead to the same numbers $M(t)$.
+
+\paragraph{Tests.} A program that accepts everything would be of no use, so damage was planted on purpose. In 300 certificates a digit was changed or the last step removed: 900 changes and 300 removals, and all were noticed. The certificates were attached to twelve patterns that belong to real point sets, 72,382 times in all, and never accepted. When a needed pattern was taken off the list of excluded ones, or a real one put on it, the lists changed as they should. Finally, 89 sets that exist, among them regular polygons with centres and pieces of lattices, satisfy Lemmas~\ref{l:inner} and~\ref{l:room}, and none of 3,560 parts of them, drawn at random, is on the list of excluded patterns.
+
+\paragraph{What has to be trusted.} The arguments in this paper; the three programs named above, with a C++ compiler and Python's arithmetic with whole numbers and fractions; and the short program that counts the kinds in the examples.
+
+
+
+\section*{How this proof was made}
+
+The arguments, the programs and this text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. At the time of writing no person has checked the proof. The programs are public so that others can do so.
+
+
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{0pt}
+\bibitem{ELMP} A. Epstein, A. Lott, S. J. Miller and E. A. Palsson, \emph{Optimal point sets determining few distinct triangles}, Integers \textbf{18} (2018), A16; arXiv:1609.00206.
+\bibitem{Rom} A. Romman, \emph{Proof of Palsson and Yu's Conjecture 10 on planar point sets with four triangle congruence classes}, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25175313}.
+\end{thebibliography}
+\end{document}

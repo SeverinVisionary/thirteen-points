@@ -1,0 +1,11 @@
+N, t = 13, 4 points: 50 and 50 patterns, equal
+N, t = 13, 5 points: 7518 and 7518 patterns, equal
+N, t = 13, 6 points: 1959135 and 1959135 patterns, equal
+N, t = 13, 7 points: 196918 and 196918 patterns, equal
+N, t = 13, 8 points: 19050 and 19050 patterns, equal
+N, t = 13, 9 points: 274 and 274 patterns, equal
+N, t = 13, 10 points: 49 and 49 patterns, equal
+N, t = 13, 11 points: 7 and 7 patterns, equal
+N, t = 13, 12 points: 4 and 4 patterns, equal
+N, t = 13, 13 points: 0 and 0 patterns, equal
+SAME LISTS

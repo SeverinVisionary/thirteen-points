@@ -1,0 +1,7 @@
+N T=4 target=7 line=4 excluded patterns read: 6592
+n=4 parents 3 open: 50 (tried 364, no room 0)  by number of kinds: 1:2 2:10 3:27 4:11
+n=5 parents 50 open: 41 (tried 356, no room 28)  by number of kinds: 2:2 3:10 4:29
+n=6 parents 41 open: 10 (tried 25, no room 0)  by number of kinds: 3:1 4:9
+n=7 parents 10 open: 2 (tried 3, no room 0)  by number of kinds: 4:2
+n=8 parents 2 open: 0 (tried 0, no room 0)  by number of kinds:
+COMPLETE: every set of 8 points, not all on one line, has more than 4 kinds

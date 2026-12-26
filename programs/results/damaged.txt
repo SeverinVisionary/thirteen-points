@@ -1,0 +1,7 @@
+digit of a cofactor changed: caught 900 of 900
+last step missing: caught 300 of 300
+certificate moved to a realisable pattern: caught 72382 of 72382
+excluded pattern removed from the list: caught 29 of 29
+part of the 11-gon wrongly excluded: caught 2 of 2
+line length too small refused: caught 2 of 2
+exit 0

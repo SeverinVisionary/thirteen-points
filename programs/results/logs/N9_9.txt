@@ -1,0 +1,10 @@
+N T=9 target=9 line=6 excluded patterns read: 6592
+n=4 parents 3 open: 50 (tried 364, no room 0)  by number of kinds: 1:2 2:10 3:27 4:11
+n=5 parents 50 open: 7280 (tried 90691, no room 0)  by number of kinds: 2:2 3:10 4:40 5:196 6:648 7:991 8:3283 9:2110
+n=6 parents 7280 open: 13950 (tried 120505, no room 27945)  by number of kinds: 3:1 4:9 5:34 6:182 7:501 8:1969 9:11254
+n=7 parents 13950 open: 691 (tried 5639, no room 1156)  by number of kinds: 4:2 5:2 6:2 7:44 8:267 9:374
+n=8 parents 691 open: 106 (tried 293, no room 0)  by number of kinds: 5:2 7:11 8:56 9:37
+n=9 parents 106 open: 5 (tried 13, no room 0)  by number of kinds: 7:1 8:4
+n=10 parents 5 open: 1 (tried 1, no room 0)  by number of kinds: 8:1
+n=11 parents 1 open: 0 (tried 0, no room 0)  by number of kinds:
+COMPLETE: every set of 11 points, not all on one line, has more than 9 kinds

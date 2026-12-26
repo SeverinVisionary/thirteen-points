@@ -1,0 +1,49 @@
+certificates accepted 6592 rejected 0
+certificates accepted 3 rejected 0
+N, t = 1: COMPLETE: every set of 5 points, not all on one line, has more than 1 kinds
+N, t = 2: COMPLETE: every set of 6 points, not all on one line, has more than 2 kinds
+N, t = 3: COMPLETE: every set of 7 points, not all on one line, has more than 3 kinds
+N, t = 4: COMPLETE: every set of 8 points, not all on one line, has more than 4 kinds
+N, t = 5: COMPLETE: every set of 9 points, not all on one line, has more than 5 kinds
+N, t = 6: COMPLETE: every set of 9 points, not all on one line, has more than 6 kinds
+N, t = 7: COMPLETE: every set of 10 points, not all on one line, has more than 7 kinds
+N, t = 8: COMPLETE: every set of 11 points, not all on one line, has more than 8 kinds
+N, t = 9: COMPLETE: every set of 11 points, not all on one line, has more than 9 kinds
+N, t = 11: COMPLETE: every set of 12 points, not all on one line, has more than 11 kinds
+N, t = 13: COMPLETE: every set of 13 points, not all on one line, has more than 13 kinds
+at most 1 kinds: at most 4 points; left with 4 points: regular 4-gon [1 kinds, 1 with flat ones]; rectangle [1 kinds, 1 with flat ones]
+at most 2 kinds: at most 5 points; left with 5 points: square with its centre [2 kinds, 3 with flat ones]; regular 5-gon [2 kinds, 2 with flat ones]
+at most 3 kinds: at most 6 points; left with 6 points: regular 6-gon [3 kinds, 3 with flat ones]
+at most 4 kinds: at most 7 points; left with 7 points: regular hexagon with its centre [4 kinds, 5 with flat ones]; regular 7-gon [4 kinds, 4 with flat ones]
+at most 5 kinds: at most 8 points; left with 8 points: two equal squares, impossible by Lemma 10 [5 kinds, 5 with flat ones]; regular 8-gon [5 kinds, 5 with flat ones]
+at most 6 kinds: at most 8 points; left with 8 points: two equal squares, impossible by Lemma 10 [5 kinds, 5 with flat ones]; regular 8-gon [5 kinds, 5 with flat ones]
+at most 7 kinds: at most 9 points; left with 9 points: regular 9-gon [7 kinds, 7 with flat ones]
+at most 8 kinds: at most 10 points; left with 10 points: regular 10-gon [8 kinds, 8 with flat ones]
+at most 9 kinds: at most 10 points; left with 10 points: regular 10-gon [8 kinds, 8 with flat ones]
+at most 11 kinds: at most 11 points; left with 11 points: regular 11-gon [10 kinds, 10 with flat ones]
+at most 13 kinds: at most 12 points; left with 12 points: regular 12-gon [12 kinds, 12 with flat ones]; impossible by certificate 3 of patterns_12 [13 kinds, 15 with flat ones]; impossible by certificate 2 of patterns_12 [13 kinds, 15 with flat ones]; impossible by certificate 1 of patterns_12 [13 kinds, 15 with flat ones]
+ALL NAMED
+C, t = 6: COMPLETE: every set of 9 points, not all on one line, has more than 6 kinds
+N, t = 9: COMPLETE: every set of 11 points, not all on one line, has more than 9 kinds
+regular 3-gon: 3 points, 1 kinds, 1 with flat ones
+regular 4-gon: 4 points, 1 kinds, 1 with flat ones
+regular 5-gon: 5 points, 2 kinds, 2 with flat ones
+regular 6-gon: 6 points, 3 kinds, 3 with flat ones
+regular 7-gon: 7 points, 4 kinds, 4 with flat ones
+regular 8-gon: 8 points, 5 kinds, 5 with flat ones
+regular 9-gon: 9 points, 7 kinds, 7 with flat ones
+regular 10-gon: 10 points, 8 kinds, 8 with flat ones
+regular 11-gon: 11 points, 10 kinds, 10 with flat ones
+regular 12-gon: 12 points, 12 kinds, 12 with flat ones
+regular 13-gon: 13 points, 14 kinds, 14 with flat ones
+square with its centre: 5 points, 2 kinds, 3 with flat ones
+regular hexagon with its centre: 7 points, 4 kinds, 5 with flat ones
+regular octagon with its centre: 9 points, 8 kinds, 9 with flat ones
+regular 9-gon with its centre: 10 points, 11 kinds, 11 with flat ones
+regular 10-gon with its centre: 11 points, 12 kinds, 13 with flat ones
+triangle of ten points of the triangular lattice: 10 points, 13 kinds, 15 with flat ones
+seven points of a 3 x 3 square grid (without two corners of one side): 7 points, 6 kinds, 7 with flat ones
+six points of the square lattice: 6 points, 5 kinds, 6 with flat ones
+3 x 3 rhombus of the triangular lattice without a sharp corner: 8 points, 9 kinds, 10 with flat ones
+ALL OK
+ALL OK

@@ -1,0 +1,13 @@
+C, t = 1: COMPLETE: every set of 5 points, not all on one line, has more than 1 kinds
+C, t = 2: COMPLETE: every set of 6 points, not all on one line, has more than 2 kinds
+C, t = 3: COMPLETE: every set of 7 points, not all on one line, has more than 3 kinds
+C, t = 4: COMPLETE: every set of 8 points, not all on one line, has more than 4 kinds
+C, t = 5: COMPLETE: every set of 9 points, not all on one line, has more than 5 kinds
+C, t = 6: COMPLETE: every set of 9 points, not all on one line, has more than 6 kinds
+C, t = 7: COMPLETE: every set of 10 points, not all on one line, has more than 7 kinds
+C, t = 8: COMPLETE: every set of 11 points, not all on one line, has more than 8 kinds
+C, t = 9: COMPLETE: every set of 11 points, not all on one line, has more than 9 kinds
+C, t = 11: COMPLETE: every set of 12 points, not all on one line, has more than 11 kinds
+C, t = 13: COMPLETE: every set of 13 points, not all on one line, has more than 13 kinds
+FLAT RUNS OK
+exit 0

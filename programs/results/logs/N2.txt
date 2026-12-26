@@ -1,0 +1,5 @@
+N T=2 target=5 line=3 excluded patterns read: 6592
+n=4 parents 3 open: 12 (tried 48, no room 0)  by number of kinds: 1:2 2:10
+n=5 parents 12 open: 2 (tried 3, no room 0)  by number of kinds: 2:2
+n=6 parents 2 open: 0 (tried 0, no room 0)  by number of kinds:
+COMPLETE: every set of 6 points, not all on one line, has more than 2 kinds

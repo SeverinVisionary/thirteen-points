@@ -1,0 +1,6 @@
+N T=3 target=6 line=3 excluded patterns read: 6592
+n=4 parents 3 open: 35 (tried 286, no room 33)  by number of kinds: 1:2 2:10 3:23
+n=5 parents 35 open: 9 (tried 60, no room 9)  by number of kinds: 2:2 3:7
+n=6 parents 9 open: 1 (tried 1, no room 0)  by number of kinds: 3:1
+n=7 parents 1 open: 0 (tried 0, no room 0)  by number of kinds:
+COMPLETE: every set of 7 points, not all on one line, has more than 3 kinds
